@@ -6,8 +6,6 @@ import { $, $$, rafThrottle } from "./utils.js";
 
 export function initNav() {
   const header = $("[data-header]");
-  const toggle = $("[data-nav-toggle]");
-  const mobileNav = $("[data-mobile-nav]");
   const progress = $("[data-progress]");
   const toTop = $("[data-to-top]");
   const navLinks = $$(".nav__link");
@@ -33,32 +31,10 @@ export function initNav() {
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Mobilni meni ---------- */
-  const setMenu = (open) => {
-    mobileNav?.classList.toggle("is-open", open);
-    mobileNav?.setAttribute("aria-hidden", String(!open));
-    toggle?.setAttribute("aria-expanded", String(open));
-    toggle?.setAttribute("aria-label", open ? "Zatvori meni" : "Otvori meni");
-    document.body.style.overflow = open ? "hidden" : "";
-  };
-
-  toggle?.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") === "true";
-    setMenu(!open);
-  });
-
-  // Zatvori klikom na link u mobilnom meniju
-  $$(".mobile-nav__link, .mobile-nav__cta").forEach((link) =>
-    link.addEventListener("click", () => setMenu(false))
-  );
-
-  // Zatvori na Escape
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && mobileNav?.classList.contains("is-open")) {
-      setMenu(false);
-      toggle?.focus();
-    }
-  });
+  /* ---------- Mobilni meni ----------
+     Hamburger se vodi iz malog inline skripta u index.html (nije modul),
+     da radi i kada se ovaj ES modul ne učita (file://). Ovde namerno NEMA
+     vezivanja za toggle — inače bi se dvostruko okidalo i poništavalo. */
 
   /* ---------- Smooth scroll za sve anchor linkove (sa offsetom) ---------- */
   $$('a[href^="#"]').forEach((link) => {
