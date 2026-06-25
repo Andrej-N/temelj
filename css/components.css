@@ -1,0 +1,365 @@
+/* ===========================================================================
+   COMPONENTS — dugmad, tagovi, media okviri, forma, UI sitnice
+   =========================================================================== */
+
+/* ---------- Dugmad ---------- */
+.btn {
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.6rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: var(--r-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 1.5px solid var(--btn-bg);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out),
+              background var(--dur-mid) var(--ease-out),
+              color var(--dur-mid) var(--ease-out),
+              border-color var(--dur-mid) var(--ease-out);
+  will-change: transform;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn--primary {
+  --btn-bg: var(--c-accent);
+  --btn-fg: #fff;
+}
+.btn--primary:hover {
+  --btn-bg: var(--c-accent-deep);
+  border-color: var(--c-accent-deep);
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--c-ink);
+  border-color: var(--c-line-strong);
+}
+.btn--ghost:hover {
+  border-color: var(--c-ink);
+  background: var(--c-ink);
+  --btn-fg: var(--c-bg);
+  color: var(--c-bg);
+}
+
+.btn--sm { padding: 0.7rem 1.2rem; }
+.btn--block { width: 100%; }
+
+/* Dugmad na tamnoj pozadini (kontakt sekcija) */
+.contact .btn--ghost {
+  --btn-fg: var(--c-bg);
+  border-color: rgba(246, 241, 233, 0.35);
+}
+
+/* ---------- Tagovi ---------- */
+.tag {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-pill);
+  padding: 0.3rem 0.75rem;
+  white-space: nowrap;
+}
+
+/* ---------- Media okvir (slika sa sigurnim fallback-om) ---------- */
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: linear-gradient(135deg, var(--c-accent-soft), var(--c-bg-alt));
+  isolation: isolate;
+}
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out),
+              opacity var(--dur-slow) var(--ease-out);
+}
+/* Ako slika ne uspe da se učita — ostaje topli blok (nikad "slomljeno") */
+.media-frame--fallback img { opacity: 0; }
+.media-frame--fallback::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--c-accent-soft), var(--c-line));
+  z-index: -1;
+}
+.media-frame--tall { aspect-ratio: 3 / 4; }
+
+/* ---------- Scroll progress (suptilna funkcionalna traka) ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: var(--z-top);
+  pointer-events: none;
+}
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--c-accent);
+  transform-origin: left;
+}
+
+/* ---------- Nazad na vrh ---------- */
+.to-top {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: var(--z-header);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--c-ink);
+  color: var(--c-bg);
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--dur-mid) var(--ease-out),
+              transform var(--dur-mid) var(--ease-out),
+              visibility var(--dur-mid),
+              background var(--dur-fast);
+}
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.to-top:hover { background: var(--c-accent); }
+
+/* ===========================================================================
+   FORMA
+   =========================================================================== */
+.contact-form {
+  background: var(--c-surface);
+  color: var(--c-ink);
+  border-radius: var(--r-lg);
+  padding: clamp(1.5rem, 1rem + 2.5vw, 2.75rem);
+  box-shadow: var(--shadow-lg);
+}
+.field { margin-bottom: var(--space-md); }
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+.field label {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  margin-bottom: 0.45rem;
+  color: var(--c-ink-soft);
+}
+.field label span { color: var(--c-accent); }
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-size: var(--fs-base);
+  background: var(--c-bg);
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--r-sm);
+  color: var(--c-ink);
+  transition: border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out);
+}
+.field textarea { resize: vertical; min-height: 110px; }
+.field input::placeholder,
+.field textarea::placeholder { color: color-mix(in srgb, var(--c-muted) 75%, transparent); }
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--c-accent);
+  background: var(--c-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-accent) 18%, transparent);
+}
+
+/* Stanje greške */
+.field.has-error input,
+.field.has-error select,
+.field.has-error textarea {
+  border-color: #c0392b;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+}
+.field__error {
+  display: block;
+  font-size: var(--fs-xs);
+  color: #c0392b;
+  margin-top: 0.35rem;
+  min-height: 1em;
+}
+
+.contact-form__status {
+  margin-top: var(--space-sm);
+  font-size: var(--fs-sm);
+  text-align: center;
+  min-height: 1.4em;
+}
+.contact-form__status.is-success { color: var(--c-olive); font-weight: 600; }
+.contact-form__status.is-error { color: #c0392b; font-weight: 600; }
+
+/* Dugme tokom slanja */
+.btn[data-submit].is-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* ===========================================================================
+   PDF MODAL — „Vidi kompletnu ponudu" (ugrađen prikaz menija)
+   =========================================================================== */
+.pdf-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-top);
+  display: grid;
+  place-items: center;
+  padding: clamp(0px, 2vw, 2rem);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-mid) var(--ease-out),
+              visibility var(--dur-mid) var(--ease-out);
+}
+.pdf-modal.is-open { visibility: visible; opacity: 1; }
+
+.pdf-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--c-ink) 74%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.pdf-modal__dialog {
+  position: relative;
+  width: min(1000px, 100%);
+  height: min(92vh, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-surface);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(16px) scale(0.99);
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+.pdf-modal.is-open .pdf-modal__dialog { transform: none; }
+
+.pdf-modal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0.8rem 0.85rem 0.8rem 1.25rem;
+  border-bottom: 1px solid var(--c-line);
+  background: var(--c-bg);
+  flex-wrap: wrap;
+}
+.pdf-modal__title {
+  font-size: 1.1rem;
+  margin: 0;
+}
+.pdf-modal__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.pdf-modal__langs {
+  display: inline-flex;
+  gap: 4px;
+  margin-right: 0.25rem;
+}
+.pdf-modal__lang {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-pill);
+  color: var(--c-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+.pdf-modal__lang:hover { border-color: var(--c-accent); color: var(--c-accent); }
+.pdf-modal__lang.is-active {
+  color: #fff;
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+}
+.pdf-modal__link {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--c-accent);
+}
+.pdf-modal__link:hover { color: var(--c-accent-deep); }
+.pdf-modal__close {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c-ink);
+  color: var(--c-bg);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.pdf-modal__close:hover { background: var(--c-accent); }
+
+.pdf-modal__frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: var(--c-bg-alt);
+}
+.pdf-modal__frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+/* Poruka kada pregledač ne ume da ugradi PDF (pokazuje se preko JS-a) */
+.pdf-modal__fallback {
+  display: none;
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  color: var(--c-muted);
+}
+.pdf-modal__fallback .btn { margin-top: var(--space-md); }
+
+@media (max-width: 520px) {
+  .pdf-modal { padding: 0; }
+  .pdf-modal__dialog { width: 100%; height: 100%; border-radius: 0; }
+  .pdf-modal__title { font-size: 1rem; flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdf-modal,
+  .pdf-modal__dialog { transition: opacity var(--dur-mid) linear; }
+  .pdf-modal__dialog { transform: none; }
+}

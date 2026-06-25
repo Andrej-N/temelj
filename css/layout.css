@@ -1,0 +1,302 @@
+/* ===========================================================================
+   LAYOUT — container, header, footer, glavni grid-ovi
+   =========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--space-3xl);
+  position: relative;
+}
+
+/* Naizmenične tople pozadine za ritam (bez linija, čist blok) */
+.manifesto { background: var(--c-bg); }
+.services { background: var(--c-bg-alt); }
+.menu { background: var(--c-bg); }
+.process { background: var(--c-bg-alt); }
+.references { background: var(--c-bg); }
+.gallery { background: var(--c-bg-alt); }
+.contact { background: var(--c-ink); color: var(--c-bg); }
+
+/* ---------- Zaglavlja sekcija ---------- */
+.section-head {
+  margin-bottom: var(--space-xl);
+  max-width: var(--container);
+}
+.section-head--split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+.section-head--center {
+  text-align: center;
+  margin-inline: auto;
+}
+.section-head--center .section-title {
+  margin-inline: auto;
+}
+
+/* ===========================================================================
+   HEADER
+   =========================================================================== */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  /* Iznad mobilnog overlay-a (--z-mobilenav) da hamburger/X ostane vidljiv i
+     klikabilan dok je meni otvoren — dugme se "pretvori u X" na svom mestu. */
+  z-index: var(--z-top);
+  transition: background var(--dur-mid) var(--ease-out),
+              box-shadow var(--dur-mid) var(--ease-out),
+              border-color var(--dur-mid) var(--ease-out),
+              padding var(--dur-mid) var(--ease-out);
+  padding-block: 1.1rem;
+  /* Prazan deo trake propušta klikove na sadržaj/overlay ispod;
+     interaktivni elementi ispod ponovo hvataju klik. */
+  pointer-events: none;
+  /* Na samom vrhu sajta: providan — stapa se sa hero pozadinom. */
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+.brand,
+.nav,
+.site-header__actions {
+  pointer-events: auto;
+}
+/* Čim krene skrol (klasa .is-scrolled — dodaje je inline skripta u index.html,
+   pa radi i preko file://): topla bež traka tamnija od pozadine + linija/senka,
+   da se nav jasno odvaja i tekst ne „prelazi" preko sadržaja ispod. */
+.site-header.is-scrolled {
+  background: var(--c-header);
+  -webkit-backdrop-filter: blur(14px) saturate(1.08);
+  backdrop-filter: blur(14px) saturate(1.08);
+  border-bottom-color: var(--c-line-strong);
+  box-shadow: 0 8px 28px -22px rgba(44, 33, 24, 0.55);
+  padding-block: 0.7rem;
+}
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* ---------- Brand wordmark ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  position: relative;
+}
+/* Logo (ТЕМЕЛЬ) — koristi se u headeru; transparentna PNG */
+.brand__logo {
+  display: block;
+  height: clamp(56px, 5.2vw, 78px);
+  width: auto;
+  transition: height var(--dur-mid) var(--ease-out),
+              opacity var(--dur-fast) var(--ease-out);
+}
+.site-header.is-scrolled .brand__logo { height: clamp(46px, 4vw, 60px); }
+.brand:hover .brand__logo { opacity: 0.85; }
+.brand__mark {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  align-self: center;
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+.brand:hover .brand__mark {
+  transform: scale(1.25);
+}
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--c-ink);
+}
+.brand__dot { color: var(--c-accent); }
+.brand__sub {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--c-muted);
+  align-self: center;
+}
+
+/* ---------- Navigacija ---------- */
+.nav__list {
+  display: flex;
+  gap: var(--space-lg);
+}
+.nav__link {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--c-ink-soft);
+  position: relative;
+  padding-block: 0.3rem;
+}
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+.nav__link:hover { color: var(--c-ink); }
+.nav__link:hover::after,
+.nav__link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.nav__link.is-active { color: var(--c-ink); }
+
+/* ---------- Hamburger ---------- */
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--c-ink);
+  transition: transform var(--dur-mid) var(--ease-out),
+              opacity var(--dur-fast) var(--ease-out);
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Mobilni meni overlay ---------- */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-mobilenav);
+  background: var(--c-bg);
+  display: flex;
+  align-items: center;
+  padding: var(--gutter);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--dur-slow) var(--ease-out);
+  visibility: hidden;
+}
+.mobile-nav.is-open {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+}
+.mobile-nav__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+}
+.mobile-nav__link {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 9vw, 3.5rem);
+  font-weight: 500;
+  color: var(--c-ink);
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.4rem;
+  border-bottom: 1px solid var(--c-line);
+  opacity: 0;
+  transform: translateY(20px);
+}
+.mobile-nav.is-open .mobile-nav__link {
+  animation: navItemIn var(--dur-slow) var(--ease-out) forwards;
+}
+.mobile-nav__link span {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--c-accent);
+  font-weight: 600;
+}
+.mobile-nav__cta {
+  margin-top: var(--space-md);
+  align-self: flex-start;
+}
+
+/* ===========================================================================
+   FOOTER
+   =========================================================================== */
+.site-footer {
+  background: var(--c-ink);
+  color: var(--c-bg);
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-lg);
+}
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid rgba(246, 241, 233, 0.12);
+}
+.site-footer .brand__name { color: var(--c-bg); }
+.site-footer__tag {
+  margin-top: var(--space-sm);
+  color: rgba(246, 241, 233, 0.6);
+  max-width: 34ch;
+}
+.site-footer__nav,
+.site-footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.site-footer__heading {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: rgba(246, 241, 233, 0.45);
+  margin-bottom: 0.4rem;
+}
+.site-footer__nav a,
+.site-footer__contact a {
+  color: rgba(246, 241, 233, 0.85);
+  width: fit-content;
+}
+.site-footer__nav a:hover,
+.site-footer__contact a:hover { color: var(--c-accent); }
+.site-footer__social {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-2xs);
+}
+.site-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  padding-top: var(--space-md);
+  font-size: var(--fs-sm);
+  color: rgba(246, 241, 233, 0.5);
+}

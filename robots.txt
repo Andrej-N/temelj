@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Zameni domen svojim kada deployuješ
+Sitemap: https://www.vasbrend.rs/sitemap.xml

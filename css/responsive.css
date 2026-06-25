@@ -1,0 +1,80 @@
+/* ===========================================================================
+   RESPONSIVE — breakpoint-ovi (desktop-first dopune)
+   Tablet ≤ 1024px · Veliki telefon ≤ 768px · Telefon ≤ 520px
+   =========================================================================== */
+
+/* ---------- ≤ 1024px (tablet / manji laptop) ---------- */
+@media (max-width: 1024px) {
+  .values { grid-template-columns: repeat(2, 1fr); row-gap: var(--space-xl); }
+  .steps { grid-template-columns: repeat(2, 1fr); row-gap: var(--space-xl); }
+  .gallery__grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery__item--wide { grid-column: span 2; }
+
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--space-xl);
+  }
+  .site-footer__brand { grid-column: 1 / -1; }
+}
+
+/* ---------- ≤ 860px (prelaz na mobilnu navigaciju) ---------- */
+@media (max-width: 860px) {
+  .nav { display: none; }
+  .site-header__actions .btn--sm { display: none; }
+  .nav-toggle { display: flex; }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+  .hero__media { order: -1; max-width: 440px; }
+  .hero {
+    min-height: auto;
+    padding-top: clamp(7rem, 6rem + 8vw, 9rem);
+  }
+  .hero__scroll { display: none; }
+
+  .contact__grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- ≤ 768px ---------- */
+@media (max-width: 768px) {
+  .section { padding-block: var(--space-2xl); }
+
+  .service__row {
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-md);
+  }
+  .service__tags { display: none; }
+  .service__desc { max-width: none; }
+
+  .manifesto__statement { font-size: clamp(1.4rem, 5vw, 2rem); }
+}
+
+/* ---------- ≤ 520px (telefon) ---------- */
+@media (max-width: 520px) {
+  .values { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .gallery__grid { grid-template-columns: 1fr; }
+  .gallery__item--wide { grid-column: span 1; aspect-ratio: 3 / 2; }
+
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+
+  .hero__badge { left: 0; bottom: 1rem; padding: 0.8rem 1rem; }
+  .hero__badge-num { font-size: 1.5rem; }
+
+  .service__row { grid-template-columns: auto 1fr; }
+  .service__arrow { display: none; }
+
+  .site-footer__grid { grid-template-columns: 1fr; }
+  .site-footer__bottom { flex-direction: column; gap: 0.4rem; }
+
+  .btn { width: 100%; }
+  .hero__actions { flex-direction: column; }
+  .hero__actions .btn { width: 100%; }
+}
+
+/* ---------- Touch uređaji: ugasi lebdeću sliku kursora ---------- */
+@media (hover: none), (pointer: coarse) {
+  .service-cursor { display: none !important; }
+}
