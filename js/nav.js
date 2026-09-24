@@ -9,8 +9,12 @@ export function initNav() {
   const progress = $("[data-progress]");
   const toTop = $("[data-to-top]");
   const navLinks = $$(".nav__link");
+  // Neki nav linkovi (npr. "Meni") vode na PDF, ne na #anchor — preskoči ih.
   const sections = navLinks
-    .map((l) => document.querySelector(l.getAttribute("href")))
+    .map((l) => {
+      const href = l.getAttribute("href") || "";
+      return href.startsWith("#") ? document.querySelector(href) : null;
+    })
     .filter(Boolean);
 
   const headerH = () => header?.offsetHeight ?? 80;

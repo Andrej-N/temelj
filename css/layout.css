@@ -15,13 +15,15 @@
 }
 
 /* Naizmenične tople pozadine za ritam (bez linija, čist blok) */
-.manifesto { background: var(--c-bg); }
-.services { background: var(--c-bg-alt); }
 .menu { background: var(--c-bg); }
-.process { background: var(--c-bg-alt); }
-.references { background: var(--c-bg); }
-.gallery { background: var(--c-bg-alt); }
+.gallery { background: var(--c-bg); }
 .contact { background: var(--c-ink); color: var(--c-bg); }
+
+/* Vizuelna pauza (divider rečenica) — uvek bg-alt, alternira sa sekcijama oko sebe */
+.section.pause {
+  padding-block: var(--space-2xl);
+  background: var(--c-bg-alt);
+}
 
 /* ---------- Zaglavlja sekcija ---------- */
 .section-head {
@@ -102,12 +104,12 @@
 /* Logo (ТЕМЕЛЬ) — koristi se u headeru; transparentna PNG */
 .brand__logo {
   display: block;
-  height: clamp(56px, 5.2vw, 78px);
+  height: clamp(70px, 6.4vw, 98px);
   width: auto;
   transition: height var(--dur-mid) var(--ease-out),
               opacity var(--dur-fast) var(--ease-out);
 }
-.site-header.is-scrolled .brand__logo { height: clamp(46px, 4vw, 60px); }
+.site-header.is-scrolled .brand__logo { height: clamp(56px, 4.8vw, 74px); }
 .brand:hover .brand__logo { opacity: 0.85; }
 .brand__mark {
   width: 11px;
@@ -233,7 +235,7 @@
 .mobile-nav.is-open .mobile-nav__link {
   animation: navItemIn var(--dur-slow) var(--ease-out) forwards;
 }
-.mobile-nav__link span {
+.mobile-nav__link .mobile-nav__num {
   font-family: var(--font-body);
   font-size: 0.9rem;
   color: var(--c-accent);

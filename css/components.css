@@ -59,6 +59,36 @@
   border-color: rgba(246, 241, 233, 0.35);
 }
 
+/* ---------- Prekidač jezika (SR/EN) ---------- */
+.lang-switch {
+  display: inline-flex;
+  gap: 4px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-pill);
+  padding: 3px;
+}
+.lang-switch__btn {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--r-pill);
+  color: var(--c-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.lang-switch__btn:hover { color: var(--c-ink); }
+.lang-switch__btn.is-active {
+  color: #fff;
+  background: var(--c-accent);
+}
+.mobile-nav .lang-switch {
+  margin-top: var(--space-md);
+  align-self: flex-start;
+}
+
 /* ---------- Tagovi ---------- */
 .tag {
   display: inline-block;
@@ -169,7 +199,7 @@
   margin-bottom: 0.45rem;
   color: var(--c-ink-soft);
 }
-.field label span { color: var(--c-accent); }
+.field label .req { color: var(--c-accent); }
 
 .field input,
 .field select,
@@ -333,26 +363,38 @@
 }
 .pdf-modal__close:hover { background: var(--c-accent); }
 
+/* Meni kao čista slika — bez PDF viewer chrome-a (zoom/thumbnails/sive margine).
+   object-fit:contain centrira sliku i skalira je na maksimum bez isecanja. */
 .pdf-modal__frame {
   flex: 1 1 auto;
   min-height: 0;
-  background: var(--c-bg-alt);
+  background: var(--c-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
 }
-.pdf-modal__frame iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
+.pdf-modal__frame img {
   display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: auto;
 }
-/* Poruka kada pregledač ne ume da ugradi PDF (pokazuje se preko JS-a) */
-.pdf-modal__fallback {
-  display: none;
-  padding: var(--space-xl) var(--space-lg);
-  text-align: center;
-  color: var(--c-muted);
-}
-.pdf-modal__fallback .btn { margin-top: var(--space-md); }
 
+/* Mobilni: vertikalni meni preko cele širine, skrol nadole */
+@media (max-width: 768px) {
+  .pdf-modal__frame {
+    display: block;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pdf-modal__frame img {
+    width: 100%;
+    max-height: none;
+  }
+}
 @media (max-width: 520px) {
   .pdf-modal { padding: 0; }
   .pdf-modal__dialog { width: 100%; height: 100%; border-radius: 0; }

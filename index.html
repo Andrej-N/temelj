@@ -2,12 +2,15 @@
 <!--
   ===========================================================================
   TEMELJ — Catering / Ketering landing
-  Brend (ime "Temelj" + logo assets/images/d.png) je postavljen.
+  Brend (ime "Темељ" — uvek na ćirilici — + logo assets/images/d.png) je
+  postavljen, sadržaj je pun (SR/EN, tekst + prave fotografije hrane).
   Još uvek su PLACEHOLDER i treba ih zameniti pravim podacima:
     • kontakt podaci (telefon, email, adresa, social linkovi) — traži "ZAMENI"
     • domeni/URL-ovi (vasbrend.rs u canonical/og:url/JSON-LD)
     • og:image (assets/images/og-cover.jpg)
-  PDF ponuda: assets/temelj-ponuda.pdf (prepiši istim nazivom da je zameniš).
+  PDF ponuda: assets/temelj-ponuda.pdf (SR) i assets/temelj-ponuda-en.pdf (EN).
+  Sajt je dvojezičan (SR/EN) — prekidač u headeru/mobilnom meniju, sav tekst
+  se prevodi preko js/i18n.js + js/i18n-data.js (data-i18n-* atributi).
   ===========================================================================
 -->
 <html lang="sr">
@@ -16,14 +19,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#F6F1E9" />
 
-  <!-- JS flag: označava da je JS aktivan (za progressive enhancement reveal-a).
-       Bez JS-a sav sadržaj ostaje vidljiv. Postavlja se pre paint-a.
+  <!-- JS flag + sačuvani jezik: postavlja se pre paint-a da nema treperenja.
+       Bez JS-a sav sadržaj ostaje vidljiv (progressive enhancement).
        Safety net: ako se ES modul ne učita (npr. otvaranje preko file://,
        blokiran modul, mrežna greška), posle 1.5s prikaži sav sadržaj —
        da stranica nikad ne ostane trajno prazna. -->
   <script>
     (function () {
       var de = document.documentElement;
+      try {
+        var lang = localStorage.getItem("temelj-lang");
+        if (lang === "en") de.setAttribute("lang", "en");
+      } catch (e) {}
       de.classList.add("js");
       setTimeout(function () {
         if (!de.classList.contains("js-ready")) de.classList.add("no-reveal");
@@ -32,27 +39,27 @@
   </script>
 
   <!-- ===================== SEO ===================== -->
-  <title>Temelj — Vrhunski ketering za događaje | Beograd</title>
-  <meta name="description" content="Temelj je premium ketering za korporativne događaje, proslave i privatne večere. Sezonski sastojci, vrhunski chefovi i besprekorno posluženje u Beogradu i okolini." />
-  <meta name="keywords" content="ketering, catering Beograd, korporativni ketering, ketering za proslave, privatni chef, posluženje, događaji" />
-  <meta name="author" content="Temelj" />
+  <title>Темељ — Gde ketering postaje iskustvo</title>
+  <meta name="description" content="Темељ je ketering koji veruje u kvalitet koji ne traži objašnjenje. Sezonska jela, pažljivo osmišljen meni i besprekorno posluženje u Novom Sadu i okolini." />
+  <meta name="keywords" content="ketering, catering Novi Sad, ketering za proslave, privatni chef, posluženje, događaji, Темељ" />
+  <meta name="author" content="Темељ" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.vasbrend.rs/" />
 
   <!-- ===================== Open Graph ===================== -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="sr_RS" />
-  <meta property="og:site_name" content="Temelj" />
-  <meta property="og:title" content="Temelj — Vrhunski ketering za događaje" />
-  <meta property="og:description" content="Premium ketering za korporativne događaje, proslave i privatne večere. Sezonski sastojci i besprekorno posluženje." />
+  <meta property="og:site_name" content="Темељ" />
+  <meta property="og:title" content="Темељ — Gde ketering postaje iskustvo" />
+  <meta property="og:description" content="Ketering koji veruje u kvalitet koji ne traži objašnjenje. Sezonska jela i besprekorno posluženje u Novom Sadu i okolini." />
   <meta property="og:url" content="https://www.vasbrend.rs/" />
   <meta property="og:image" content="https://www.vasbrend.rs/assets/images/og-cover.jpg" />
-  <meta property="og:image:alt" content="Pažljivo aranžiran sto sa jelima Temelj keteringa" />
+  <meta property="og:image:alt" content="Pažljivo aranžirane fotografije jela iz Темељ ketering ponude" />
 
   <!-- ===================== Twitter ===================== -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Temelj — Vrhunski ketering za događaje" />
-  <meta name="twitter:description" content="Premium ketering za korporativne događaje, proslave i privatne večere." />
+  <meta name="twitter:title" content="Темељ — Gde ketering postaje iskustvo" />
+  <meta name="twitter:description" content="Ketering koji veruje u kvalitet koji ne traži objašnjenje. Novi Sad i okolina." />
   <meta name="twitter:image" content="https://www.vasbrend.rs/assets/images/og-cover.jpg" />
 
   <!-- ===================== Ikonice / Manifest ===================== -->
@@ -64,7 +71,6 @@
   <!-- ===================== Fontovi ===================== -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://images.unsplash.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- ===================== Stilovi ===================== -->
@@ -82,26 +88,26 @@
   {
     "@context": "https://schema.org",
     "@type": "Caterer",
-    "name": "Temelj",
-    "description": "Premium ketering za korporativne događaje, proslave i privatne večere u Beogradu i okolini.",
+    "name": "Темељ",
+    "description": "Ketering koji veruje u kvalitet koji ne traži objašnjenje. Sezonska jela i besprekorno posluženje u Novom Sadu i okolini.",
     "image": "https://www.vasbrend.rs/assets/images/og-cover.jpg",
     "url": "https://www.vasbrend.rs/",
     "telephone": "+381 60 000 0000",
     "email": "zdravo@vasbrend.rs",
     "priceRange": "$$",
     "servesCuisine": ["Mediteranska", "Internacionalna", "Sezonska"],
-    "areaServed": "Beograd",
+    "areaServed": "Novi Sad",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Ulica i broj 1",
-      "addressLocality": "Beograd",
-      "postalCode": "11000",
+      "addressLocality": "Novi Sad",
+      "postalCode": "21000",
       "addressCountry": "RS"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": "44.7866",
-      "longitude": "20.4489"
+      "latitude": "45.2671",
+      "longitude": "19.8335"
     },
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
@@ -110,8 +116,7 @@
       "closes": "20:00"
     },
     "sameAs": [
-      "https://www.instagram.com/vasbrend",
-      "https://www.facebook.com/vasbrend"
+      "https://www.instagram.com/vasbrend"
     ],
     "aggregateRating": {
       "@type": "AggregateRating",
@@ -124,7 +129,7 @@
 
 <body>
   <!-- Pristupačnost: preskoči na sadržaj -->
-  <a class="skip-link" href="#pocetak">Preskoči na sadržaj</a>
+  <a class="skip-link" href="#pocetak" data-i18n="skip">Preskoči na sadržaj</a>
 
   <!-- Scroll progress (suptilna, funkcionalna traka) -->
   <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
@@ -132,21 +137,26 @@
   <!-- ============================ HEADER ============================ -->
   <header class="site-header" data-header>
     <div class="container site-header__inner">
-      <a class="brand" href="#pocetak" aria-label="Temelj — početna">
-        <img class="brand__logo" src="assets/images/d.png" alt="Temelj" width="200" height="120" />
+      <a class="brand" href="#pocetak" data-i18n-aria-label="brand.home" aria-label="Темељ — početna">
+        <img class="brand__logo" src="assets/images/d.png" alt="Темељ" data-i18n-alt="brand.logoAlt" width="300" height="180" />
       </a>
 
-      <nav class="nav" aria-label="Glavna navigacija">
+      <nav class="nav" aria-label="Glavna navigacija" data-i18n-aria-label="nav.ariaMain">
         <ul class="nav__list" data-nav-list>
-          <li><a class="nav__link" href="#o-nama">O nama</a></li>
-          <li><a class="nav__link" href="#usluge">Usluge</a></li>
-          <li><a class="nav__link" href="#meni">Meni</a></li>
-          <li><a class="nav__link" href="#proces">Proces</a></li>
+          <li><a class="nav__link" href="#o-nama" data-i18n="nav.about">O nama</a></li>
+          <li><a class="nav__link" href="#ponuda" data-i18n="nav.selection">Ponuda</a></li>
+          <li><a class="nav__link" href="assets/temelj-ponuda.pdf" target="_blank" rel="noopener"
+                 data-menu-open aria-haspopup="dialog" aria-controls="pdf-meni" data-i18n="nav.menu">Meni</a></li>
+          <li><a class="nav__link" href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
         </ul>
       </nav>
 
       <div class="site-header__actions">
-        <a class="btn btn--primary btn--sm" href="#kontakt">Zatraži ponudu</a>
+        <div class="lang-switch" role="group" aria-label="Jezik sajta">
+          <button class="lang-switch__btn" type="button" data-lang-btn="sr" aria-pressed="true">SR</button>
+          <button class="lang-switch__btn" type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn--primary btn--sm" href="#kontakt" data-i18n="cta.primary">Zatraži ponudu</a>
         <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Otvori meni">
           <span></span><span></span><span></span>
         </button>
@@ -156,13 +166,17 @@
 
   <!-- Mobilni meni (overlay) -->
   <div class="mobile-nav" id="mobile-nav" data-mobile-nav aria-hidden="true">
-    <nav class="mobile-nav__inner" aria-label="Mobilna navigacija">
-      <a class="mobile-nav__link" href="#o-nama"><span>01</span> O nama</a>
-      <a class="mobile-nav__link" href="#usluge"><span>02</span> Usluge</a>
-      <a class="mobile-nav__link" href="#meni"><span>03</span> Meni</a>
-      <a class="mobile-nav__link" href="#proces"><span>04</span> Proces</a>
-      <a class="mobile-nav__link" href="#kontakt"><span>05</span> Kontakt</a>
-      <a class="btn btn--primary mobile-nav__cta" href="#kontakt">Zatraži ponudu</a>
+    <nav class="mobile-nav__inner" aria-label="Mobilna navigacija" data-i18n-aria-label="nav.ariaMobile">
+      <a class="mobile-nav__link" href="#o-nama"><span class="mobile-nav__num">01</span> <span data-i18n="nav.about">O nama</span></a>
+      <a class="mobile-nav__link" href="#ponuda"><span class="mobile-nav__num">02</span> <span data-i18n="nav.selection">Ponuda</span></a>
+      <a class="mobile-nav__link" href="assets/temelj-ponuda.pdf" target="_blank" rel="noopener"
+         data-menu-open aria-haspopup="dialog" aria-controls="pdf-meni"><span class="mobile-nav__num">03</span> <span data-i18n="nav.menu">Meni</span></a>
+      <a class="mobile-nav__link" href="#kontakt"><span class="mobile-nav__num">04</span> <span data-i18n="nav.contact">Kontakt</span></a>
+      <div class="lang-switch" role="group" aria-label="Jezik sajta">
+        <button class="lang-switch__btn" type="button" data-lang-btn="sr" aria-pressed="true">SR</button>
+        <button class="lang-switch__btn" type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn--primary mobile-nav__cta" href="#kontakt" data-i18n="cta.primary">Zatraži ponudu</a>
     </nav>
   </div>
 
@@ -172,173 +186,61 @@
     <section class="hero grid-bg" id="pocetak">
       <div class="container hero__grid">
         <div class="hero__content">
-          <p class="eyebrow reveal" data-reveal>
-            <span class="eyebrow__dot"></span> Beograd
-          </p>
           <h1 class="hero__title">
-            <span class="line-mask"><span data-hero-line>Vrhunski ketering</span></span>
-            <span class="line-mask"><span data-hero-line>za trenutke koji</span></span>
-            <span class="line-mask"><span data-hero-line><em>se pamte.</em></span></span>
+            <span class="line-mask"><span data-hero-line data-i18n="hero.title">Gde ketering postaje iskustvo</span></span>
           </h1>
-          <p class="hero__lead reveal" data-reveal data-reveal-delay="320">
-            Od intimnih večera do korporativnih događaja za stotine gostiju —
-            spajamo sezonske sastojke, vrhunske chefove i besprekorno
-            posluženje u iskustvo koje vaši gosti neće zaboraviti.
-          </p>
-          <div class="hero__actions reveal" data-reveal data-reveal-delay="440">
-            <a class="btn btn--primary" href="#kontakt">Zatraži ponudu</a>
-            <a class="btn btn--ghost" href="#meni">Pogledaj meni</a>
+
+          <div class="hero__intro reveal" data-reveal data-reveal-delay="200" id="o-nama">
+            <p data-i18n="hero.intro1a">Темељ je nastao iz ideje da ono što ostavlja utisak nikada nije slučajno. Da iza svakog detalja postoji namera, iza svake odluke stoji razlog, a iza svakog iskustva pažnja koja se možda ne vidi odmah, ali se oseća.</p>
+            <p data-i18n="hero.intro1b">Verujemo u kvalitet koji ne traži objašnjenje. U jednostavnost koja nastaje tek kada se ukloni sve suvišno. U stvari koje imaju smisao, trajanje i razlog da postoje.</p>
+          </div>
+
+          <div class="hero__actions reveal" data-reveal data-reveal-delay="320">
+            <a class="btn btn--primary" href="#kontakt" data-i18n="cta.primary">Zatraži ponudu</a>
+            <a class="btn btn--ghost" href="#ponuda" data-i18n="cta.secondary">Pogledaj meni</a>
+          </div>
+
+          <div class="hero__intro hero__intro--secondary reveal" data-reveal data-reveal-delay="400">
+            <p data-i18n="hero.intro2a">Zato je Темељ više od imena. To je način na koji pristupamo svemu što stvaramo. Sve počinje od odluke da se stvari rade kako treba, čak i kada je to teži put.</p>
+            <p data-i18n="hero.intro2b">Темељ je nastao upravo iz tog uverenja. Ne da ostavi najglasniji utisak, već onaj koji traje.</p>
           </div>
         </div>
 
-        <div class="hero__media reveal" data-reveal data-reveal-delay="200">
+        <div class="hero__media reveal" data-reveal data-reveal-delay="120">
           <figure class="media-frame media-frame--tall">
             <img
-              src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80"
-              alt="Elegantno aranžiran tanjir fine-dining jela na svečano postavljenom stolu"
+              src="assets/images/temelj-01.jpg"
+              alt="Bistro rolnice punjene slaninom i sirom, sveže iz rerne" data-i18n-alt="hero.imageAlt"
               width="900" height="1200" loading="eager" fetchpriority="high"
               onerror="this.closest('.media-frame').classList.add('media-frame--fallback')" />
           </figure>
         </div>
       </div>
 
-      <a class="hero__scroll" href="#o-nama" aria-label="Skroluj naniže">
-        <span class="hero__scroll-label">Skroluj</span>
+      <a class="hero__scroll" href="#ponuda" aria-label="Skroluj naniže">
+        <span class="hero__scroll-label" data-i18n="hero.scroll">Skroluj</span>
         <span class="hero__scroll-line" aria-hidden="true"></span>
       </a>
     </section>
 
-    <!-- ============================ O NAMA / MANIFEST ============================ -->
-    <section class="section manifesto" id="o-nama">
+    <!-- ============================ VIZUELNA PAUZA 1 ============================ -->
+    <section class="section pause">
       <div class="container">
-        <p class="section-eyebrow reveal" data-reveal>Naša filozofija</p>
-        <h2 class="manifesto__statement">
-          <span class="reveal-word-wrap">
-            <span class="reveal-word" data-reveal data-reveal-delay="0">Verujemo</span>
-            <span class="reveal-word" data-reveal data-reveal-delay="60">da</span>
-            <span class="reveal-word" data-reveal data-reveal-delay="120">se</span>
-            <span class="reveal-word" data-reveal data-reveal-delay="180">dobar</span>
-            <span class="reveal-word" data-reveal data-reveal-delay="240">ukus</span>
-            <span class="reveal-word" data-reveal data-reveal-delay="300">ne</span>
-            <span class="reveal-word" data-reveal data-reveal-delay="360">žuri.</span>
-            <span class="reveal-word reveal-word--muted" data-reveal data-reveal-delay="460">Svaki</span>
-            <span class="reveal-word reveal-word--muted" data-reveal data-reveal-delay="520">meni</span>
-            <span class="reveal-word reveal-word--muted" data-reveal data-reveal-delay="580">pravimo</span>
-            <span class="reveal-word reveal-word--muted" data-reveal data-reveal-delay="640">od</span>
-            <span class="reveal-word reveal-word--muted" data-reveal data-reveal-delay="700">nule —</span>
-            <span class="reveal-word reveal-word--muted" data-reveal data-reveal-delay="760">prema</span>
-            <span class="reveal-word reveal-word--muted" data-reveal data-reveal-delay="820">vašem</span>
-            <span class="reveal-word reveal-word--muted" data-reveal data-reveal-delay="880">povodu,</span>
-            <span class="reveal-word reveal-word--muted" data-reveal data-reveal-delay="940">ukusu</span>
-            <span class="reveal-word reveal-word--muted" data-reveal data-reveal-delay="1000">i</span>
-            <span class="reveal-word reveal-word--muted" data-reveal data-reveal-delay="1060">sezoni.</span>
-          </span>
-        </h2>
-
-        <div class="values">
-          <article class="value reveal" data-reveal>
-            <span class="value__num">01</span>
-            <h3 class="value__title">Sezonski sastojci</h3>
-            <p class="value__text">Nabavljamo od lokalnih proizvođača i pijaca — sveže, na vreme, bez kompromisa.</p>
-          </article>
-          <article class="value reveal" data-reveal data-reveal-delay="100">
-            <span class="value__num">02</span>
-            <h3 class="value__title">Autorski meniji</h3>
-            <p class="value__text">Naši chefovi kreiraju jelovnik posebno za vaš događaj, a ne iz fioke.</p>
-          </article>
-          <article class="value reveal" data-reveal data-reveal-delay="200">
-            <span class="value__num">03</span>
-            <h3 class="value__title">Posluženje na nivou</h3>
-            <p class="value__text">Obučeno osoblje, precizna logistika i tajming koji se ne primećuje — jer tako i treba.</p>
-          </article>
-          <article class="value reveal" data-reveal data-reveal-delay="300">
-            <span class="value__num">04</span>
-            <h3 class="value__title">Bez skrivenih troškova</h3>
-            <p class="value__text">Jasna ponuda i fiksna cena dogovorena unapred. Nikakvih iznenađenja na računu.</p>
-          </article>
+        <div class="quote">
+          <p class="quote__text reveal" data-reveal data-i18n="pause.built">Građeno s namerom</p>
         </div>
       </div>
     </section>
 
-    <!-- ============================ USLUGE (hover image-reveal) ============================ -->
-    <section class="section services" id="usluge" data-services>
-      <div class="container">
-        <header class="section-head">
-          <p class="section-eyebrow reveal" data-reveal>Šta radimo</p>
-          <h2 class="section-title reveal" data-reveal data-reveal-delay="80">
-            Tri načina da vas <em>ugostimo</em>
-          </h2>
-        </header>
-
-        <ul class="services__list" data-services-list>
-          <li class="service reveal" data-reveal data-service
-              data-img="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=700&q=80">
-            <a class="service__row" href="#kontakt">
-              <span class="service__index">01</span>
-              <span class="service__body">
-                <span class="service__title">Korporativni ketering</span>
-                <span class="service__desc">Dnevni obroci za kancelarije, poslovni ručkovi, konferencije i team-building događaji.</span>
-              </span>
-              <span class="service__tags">
-                <span class="tag">Kancelarije</span>
-                <span class="tag">Konferencije</span>
-              </span>
-              <span class="service__arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-
-          <li class="service reveal" data-reveal data-reveal-delay="80" data-service
-              data-img="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=700&q=80">
-            <a class="service__row" href="#kontakt">
-              <span class="service__index">02</span>
-              <span class="service__body">
-                <span class="service__title">Proslave &amp; događaji</span>
-                <span class="service__desc">Svadbe, rođendani, godišnjice i privatne zabave — od koktela do svečane večere.</span>
-              </span>
-              <span class="service__tags">
-                <span class="tag">Svadbe</span>
-                <span class="tag">Proslave</span>
-              </span>
-              <span class="service__arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-
-          <li class="service reveal" data-reveal data-reveal-delay="160" data-service
-              data-img="https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=700&q=80">
-            <a class="service__row" href="#kontakt">
-              <span class="service__index">03</span>
-              <span class="service__body">
-                <span class="service__title">Privatni chef &amp; fine dining</span>
-                <span class="service__desc">Degustacioni meni u vašem domu — autorska jela servirana ispred vas i vaših gostiju.</span>
-              </span>
-              <span class="service__tags">
-                <span class="tag">Intimno</span>
-                <span class="tag">Degustacija</span>
-              </span>
-              <span class="service__arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Lebdeća slika koja prati kursor (desktop) -->
-      <div class="service-cursor" data-service-cursor aria-hidden="true">
-        <img alt="" data-service-cursor-img />
-      </div>
-    </section>
-
-    <!-- ============================ MENI (horizontalna galerija) ============================ -->
-    <section class="section menu grid-bg" id="meni">
+    <!-- ============================ PONUDA (horizontalna galerija) ============================ -->
+    <section class="section menu grid-bg" id="ponuda">
       <div class="container">
         <header class="section-head section-head--split">
           <div>
-            <p class="section-eyebrow reveal" data-reveal>Naš potpis</p>
-            <h2 class="section-title reveal" data-reveal data-reveal-delay="80">
-              Sezonski meni, <em>pažljivo</em> komponovan
-            </h2>
+            <h2 class="section-title reveal" data-reveal data-i18n="ponuda.title">Ono što stvaramo</h2>
           </div>
           <p class="menu__hint reveal" data-reveal data-reveal-delay="160" aria-hidden="true">
-            Prevuci <span>→</span>
+            <span data-i18n="ponuda.hint">Prevuci</span> <span class="menu__hint-arrow">→</span>
           </p>
         </header>
       </div>
@@ -347,71 +249,92 @@
         <ul class="menu__track" data-menu-track tabindex="0" aria-label="Galerija potpisnih jela, horizontalno prevlačenje">
           <li class="dish">
             <figure class="media-frame dish__media">
-              <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=720&q=80"
-                   alt="Tanjir sa pažljivo serviranim predjelom i svežim začinskim biljem"
-                   width="720" height="900" loading="lazy"
+              <img src="assets/images/temelj-02.jpg"
+                   alt="Tri mini burgera naslagana jedan pored drugog na dasci" data-i18n-alt="dish.d1.alt"
+                   width="800" height="1000" loading="lazy"
                    onerror="this.closest('.media-frame').classList.add('media-frame--fallback')" />
             </figure>
             <div class="dish__info">
-              <span class="dish__cat">Predjelo</span>
-              <h3 class="dish__name">Tartar od barene cvekle</h3>
-              <p class="dish__desc">Dimljeni kozji sir, lešnik, ulje vlašca.</p>
+              <span class="dish__cat" data-i18n="dish.d1.cat">Složeno</span>
+              <h3 class="dish__name" data-i18n="dish.d1.name">Siguran – juneći</h3>
             </div>
           </li>
 
           <li class="dish">
             <figure class="media-frame dish__media">
-              <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=720&q=80"
-                   alt="Tanjir testenine ručne izrade sa sosom"
-                   width="720" height="900" loading="lazy"
+              <img src="assets/images/temelj-03.jpg"
+                   alt="Tri vrste paštete servirane na slanim keksićima" data-i18n-alt="dish.d2.alt"
+                   width="800" height="1000" loading="lazy"
                    onerror="this.closest('.media-frame').classList.add('media-frame--fallback')" />
             </figure>
             <div class="dish__info">
-              <span class="dish__cat">Glavno jelo</span>
-              <h3 class="dish__name">Tagliatelle sa tartufima</h3>
-              <p class="dish__desc">Sveža jaja, crni tartuf, parmezan 24m.</p>
+              <span class="dish__cat" data-i18n="dish.d2.cat">Otkriveno</span>
+              <h3 class="dish__name" data-i18n="dish.d2.name">Fruškogorska – pašteta</h3>
             </div>
           </li>
 
           <li class="dish">
             <figure class="media-frame dish__media">
-              <img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?auto=format&fit=crop&w=720&q=80"
-                   alt="Sočno pečeno meso na tanjiru sa prilogom od povrća"
-                   width="720" height="900" loading="lazy"
+              <img src="assets/images/temelj-04.jpg"
+                   alt="Mini zalogaji sa sosom i sirom na drvenoj dasci" data-i18n-alt="dish.d3.alt"
+                   width="800" height="1000" loading="lazy"
                    onerror="this.closest('.media-frame').classList.add('media-frame--fallback')" />
             </figure>
             <div class="dish__info">
-              <span class="dish__cat">Glavno jelo</span>
-              <h3 class="dish__name">Konfitovana plećka</h3>
-              <p class="dish__desc">Pire od celera, jus od crnog vina.</p>
+              <span class="dish__cat" data-i18n="dish.d3.cat">Od kuće</span>
+              <h3 class="dish__name" data-i18n="dish.d3.name">Marinara zalogaj</h3>
             </div>
           </li>
 
           <li class="dish">
             <figure class="media-frame dish__media">
-              <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=720&q=80"
-                   alt="Elegantan desert sa bobičastim voćem"
-                   width="720" height="900" loading="lazy"
+              <img src="assets/images/temelj-05.jpg"
+                   alt="Sendvič od focacce sa šunkom, mocarelom i rukolom" data-i18n-alt="dish.d4.alt"
+                   width="800" height="1000" loading="lazy"
                    onerror="this.closest('.media-frame').classList.add('media-frame--fallback')" />
             </figure>
             <div class="dish__info">
-              <span class="dish__cat">Desert</span>
-              <h3 class="dish__name">Krem od vanile &amp; maline</h3>
-              <p class="dish__desc">Hrskavi badem, sezonsko voće.</p>
+              <span class="dish__cat" data-i18n="dish.d4.cat">Složeno</span>
+              <h3 class="dish__name" data-i18n="dish.d4.name">Na sprat – focaccia</h3>
             </div>
           </li>
 
           <li class="dish">
             <figure class="media-frame dish__media">
-              <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=720&q=80"
-                   alt="Koktel zalogaji aranžirani na tanjiru za prijem"
-                   width="720" height="900" loading="lazy"
+              <img src="assets/images/temelj-06.jpg"
+                   alt="Tri vrste rolnica od kore na drvenoj dasci" data-i18n-alt="dish.d5.alt"
+                   width="800" height="1000" loading="lazy"
                    onerror="this.closest('.media-frame').classList.add('media-frame--fallback')" />
             </figure>
             <div class="dish__info">
-              <span class="dish__cat">Koktel</span>
-              <h3 class="dish__name">Zalogaji za prijem</h3>
-              <p class="dish__desc">Selekcija toplih i hladnih kanapea.</p>
+              <span class="dish__cat" data-i18n="dish.d5.cat">Iz kore</span>
+              <h3 class="dish__name" data-i18n="dish.d5.name">Sirna, mesna, biljna</h3>
+            </div>
+          </li>
+
+          <li class="dish">
+            <figure class="media-frame dish__media">
+              <img src="assets/images/temelj-07.jpg"
+                   alt="Zlatno zapečene rolnice posute parmezanom" data-i18n-alt="dish.d6.alt"
+                   width="800" height="1000" loading="lazy"
+                   onerror="this.closest('.media-frame').classList.add('media-frame--fallback')" />
+            </figure>
+            <div class="dish__info">
+              <span class="dish__cat" data-i18n="dish.d6.cat">Iz testa</span>
+              <h3 class="dish__name" data-i18n="dish.d6.name">Zlatni klasik</h3>
+            </div>
+          </li>
+
+          <li class="dish">
+            <figure class="media-frame dish__media">
+              <img src="assets/images/temelj-01.jpg"
+                   alt="Bistro rolnice punjene slaninom i sirom" data-i18n-alt="dish.d7.alt"
+                   width="800" height="1000" loading="lazy"
+                   onerror="this.closest('.media-frame').classList.add('media-frame--fallback')" />
+            </figure>
+            <div class="dish__info">
+              <span class="dish__cat" data-i18n="dish.d7.cat">Od kuće</span>
+              <h3 class="dish__name" data-i18n="dish.d7.name">Bistro rolnica</h3>
             </div>
           </li>
         </ul>
@@ -422,86 +345,74 @@
              (data-menu-open) otvara ugrađeni modal prikaz. -->
         <a class="btn btn--primary reveal" data-reveal data-menu-open
            href="assets/temelj-ponuda.pdf" target="_blank" rel="noopener"
-           aria-haspopup="dialog" aria-controls="pdf-meni">
+           aria-haspopup="dialog" aria-controls="pdf-meni" data-i18n="ponuda.cta">
           Vidi kompletnu ponudu
         </a>
       </div>
     </section>
 
-    <!-- ============================ PROCES ============================ -->
-    <section class="section process" id="proces">
+    <!-- ============================ VIZUELNA PAUZA 2 ============================ -->
+    <section class="section pause">
       <div class="container">
-        <header class="section-head">
-          <p class="section-eyebrow reveal" data-reveal>Kako radimo</p>
-          <h2 class="section-title reveal" data-reveal data-reveal-delay="80">
-            Od ideje do <em>poslednjeg tanjira</em>
-          </h2>
-        </header>
-
-        <ol class="steps">
-          <li class="step reveal" data-reveal>
-            <span class="step__num">01</span>
-            <h3 class="step__title">Konsultacija</h3>
-            <p class="step__text">Upoznajemo vaš povod, broj gostiju, budžet i želje. Bez obaveze i bez naplate.</p>
-          </li>
-          <li class="step reveal" data-reveal data-reveal-delay="100">
-            <span class="step__num">02</span>
-            <h3 class="step__title">Kreiranje menija</h3>
-            <p class="step__text">Predlažemo autorski jelovnik prilagođen sezoni i ukusima. Degustacija na zahtev.</p>
-          </li>
-          <li class="step reveal" data-reveal data-reveal-delay="200">
-            <span class="step__num">03</span>
-            <h3 class="step__title">Priprema</h3>
-            <p class="step__text">Sveže nabavljamo i spremamo na dan događaja. Logistiku i opremu nosimo mi.</p>
-          </li>
-          <li class="step reveal" data-reveal data-reveal-delay="300">
-            <span class="step__num">04</span>
-            <h3 class="step__title">Posluženje</h3>
-            <p class="step__text">Naš tim preuzima dan — vi ste gost na sopstvenom događaju.</p>
-          </li>
-        </ol>
+        <div class="quote">
+          <p class="quote__text reveal" data-reveal data-i18n="pause.foundation">Sve što traje počinje od dobrog temelja.</p>
+        </div>
       </div>
     </section>
 
     <!-- ============================ GALERIJA ============================ -->
-    <section class="section gallery" aria-label="Iz naše kuhinje">
+    <section class="section gallery" aria-label="Galerija" data-i18n-aria-label="gallery.title">
       <div class="container">
         <header class="section-head">
-          <p class="section-eyebrow reveal" data-reveal>Iz naše kuhinje</p>
-          <h2 class="section-title reveal" data-reveal data-reveal-delay="80">Galerija</h2>
+          <h2 class="section-title reveal" data-reveal data-i18n="gallery.title">Galerija</h2>
         </header>
 
         <div class="gallery__grid">
           <figure class="gallery__item gallery__item--wide media-frame reveal" data-reveal>
-            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80"
-                 alt="Šef kuhinje plamenuje jelo u profesionalnoj kuhinji" width="900" height="600" loading="lazy"
+            <img src="assets/images/temelj-08.jpg"
+                 alt="Slajderi sa čupanim mesom i pečenom piletinom" data-i18n-alt="gallery.img1" width="900" height="600" loading="lazy"
                  onerror="this.closest('.media-frame').classList.add('media-frame--fallback')" />
           </figure>
           <figure class="gallery__item media-frame reveal" data-reveal data-reveal-delay="80">
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80"
-                 alt="Svečano postavljen sto sa čašama i priborom" width="600" height="600" loading="lazy"
+            <img src="assets/images/temelj-09.jpg"
+                 alt="Rolnice od testa sa susamom, sveže pečene" data-i18n-alt="gallery.img2" width="600" height="600" loading="lazy"
                  onerror="this.closest('.media-frame').classList.add('media-frame--fallback')" />
           </figure>
           <figure class="gallery__item media-frame reveal" data-reveal data-reveal-delay="160">
-            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80"
-                 alt="Selekcija deserta na elegantnom poslužavniku" width="600" height="600" loading="lazy"
+            <img src="assets/images/temelj-10.jpg"
+                 alt="Mini čizburgeri sa kiselim krastavčićima" data-i18n-alt="gallery.img3" width="600" height="600" loading="lazy"
                  onerror="this.closest('.media-frame').classList.add('media-frame--fallback')" />
           </figure>
           <figure class="gallery__item media-frame reveal" data-reveal data-reveal-delay="80">
-            <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80"
-                 alt="Posluženje pića i koktela na prijemu" width="600" height="600" loading="lazy"
+            <img src="assets/images/temelj-11.jpg"
+                 alt="Slane rolnice od lisnatog testa, izbor od tri vrste" data-i18n-alt="gallery.img4" width="600" height="600" loading="lazy"
                  onerror="this.closest('.media-frame').classList.add('media-frame--fallback')" />
           </figure>
           <figure class="gallery__item gallery__item--wide media-frame reveal" data-reveal data-reveal-delay="160">
-            <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=80"
-                 alt="Bogato aranžiran sto sa raznovrsnim jelima za goste" width="900" height="600" loading="lazy"
+            <img src="assets/images/temelj-12.jpg"
+                 alt="Viršle umotane u testo, naslagane na dasci" data-i18n-alt="gallery.img5" width="900" height="600" loading="lazy"
+                 onerror="this.closest('.media-frame').classList.add('media-frame--fallback')" />
+          </figure>
+          <figure class="gallery__item media-frame reveal" data-reveal data-reveal-delay="240">
+            <img src="assets/images/temelj-13.jpg"
+                 alt="Selekcija paštete servirane na keksićima" data-i18n-alt="gallery.img6" width="600" height="600" loading="lazy"
                  onerror="this.closest('.media-frame').classList.add('media-frame--fallback')" />
           </figure>
         </div>
 
         <p class="gallery__cta reveal" data-reveal>
-          Više na <a href="https://www.instagram.com/vasbrend" target="_blank" rel="noopener">Instagramu →</a>
+          <!-- ZAMENI: pravi Instagram nalog -->
+          <a href="https://www.instagram.com/vasbrend" target="_blank" rel="noopener" data-i18n="gallery.cta">Više na Instagramu →</a>
         </p>
+      </div>
+    </section>
+
+    <!-- ============================ VIZUELNA PAUZA 3 ============================ -->
+    <section class="section pause">
+      <div class="container">
+        <div class="quote">
+          <p class="quote__text reveal" data-reveal data-i18n="pause.thoughtful">Verujemo u promišljenost više nego u prečice.</p>
+        </div>
       </div>
     </section>
 
@@ -509,30 +420,29 @@
     <section class="section contact grid-bg" id="kontakt">
       <div class="container contact__grid">
         <div class="contact__intro">
-          <p class="section-eyebrow reveal" data-reveal>Kontakt</p>
-          <h2 class="contact__title reveal" data-reveal data-reveal-delay="80">
-            Hajde da nahranimo <em>vaš sledeći događaj.</em>
+          <p class="section-eyebrow reveal" data-reveal data-i18n="footer.contactHeading">Kontakt</p>
+          <h2 class="contact__title reveal" data-reveal data-reveal-delay="80" data-i18n="contact.title">
+            Ispričajte nam šta ste zamislili
           </h2>
-          <p class="contact__lead reveal" data-reveal data-reveal-delay="160">
-            Pošaljite nam nekoliko detalja i javljamo se sa idejnim menijem i
-            ponudom u roku od 24h.
+          <p class="contact__lead reveal" data-reveal data-reveal-delay="160" data-i18n="contact.lead">
+            Pošaljite nam nekoliko detalja o događaju, a mi ćemo vam se javiti sa predlogom.
           </p>
 
           <ul class="contact__direct reveal" data-reveal data-reveal-delay="240">
             <li>
-              <span class="contact__direct-label">Telefon</span>
+              <span class="contact__direct-label" data-i18n="contact.phoneLabel">Telefon</span>
               <!-- ZAMENI broj -->
               <a href="tel:+381600000000">+381 60 000 0000</a>
             </li>
             <li>
-              <span class="contact__direct-label">Email</span>
+              <span class="contact__direct-label" data-i18n="contact.emailLabel">Email</span>
               <!-- ZAMENI email -->
               <a href="mailto:zdravo@vasbrend.rs">zdravo@vasbrend.rs</a>
             </li>
             <li>
               <span class="contact__direct-label">WhatsApp</span>
               <!-- ZAMENI broj -->
-              <a href="https://wa.me/381600000000" target="_blank" rel="noopener">Piši nam direktno</a>
+              <a href="https://wa.me/381600000000" target="_blank" rel="noopener" data-i18n="contact.waLink">Pišite nam direktno</a>
             </li>
           </ul>
         </div>
@@ -545,63 +455,48 @@
         <form class="contact-form reveal" data-reveal data-reveal-delay="160"
               action="#" method="POST" novalidate data-contact-form>
           <div class="field">
-            <label for="ime">Ime i prezime <span aria-hidden="true">*</span></label>
-            <input type="text" id="ime" name="ime" autocomplete="name" required placeholder="Petar Petrović" />
+            <label for="ime"><span data-i18n="form.nameLabel">Ime i prezime</span> <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="ime" name="ime" autocomplete="name" required
+                   placeholder="Petar Petrović" data-i18n-placeholder="form.namePlaceholder" />
             <span class="field__error" data-error-for="ime"></span>
           </div>
 
           <div class="field-row">
             <div class="field">
-              <label for="email">Email <span aria-hidden="true">*</span></label>
-              <input type="email" id="email" name="email" autocomplete="email" required placeholder="petar@email.rs" />
+              <label for="email"><span data-i18n="form.emailLabel">Email</span> <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required
+                     placeholder="petar@email.rs" data-i18n-placeholder="form.emailPlaceholder" />
               <span class="field__error" data-error-for="email"></span>
             </div>
             <div class="field">
-              <label for="telefon">Telefon</label>
-              <input type="tel" id="telefon" name="telefon" autocomplete="tel" placeholder="06x xxx xxxx" />
+              <label for="telefon" data-i18n="form.phoneLabel">Telefon</label>
+              <input type="tel" id="telefon" name="telefon" autocomplete="tel"
+                     placeholder="06x xxx xxxx" data-i18n-placeholder="form.phonePlaceholder" />
               <span class="field__error" data-error-for="telefon"></span>
             </div>
           </div>
 
           <div class="field-row">
             <div class="field">
-              <label for="tip">Tip događaja <span aria-hidden="true">*</span></label>
-              <select id="tip" name="tip" required>
-                <option value="" disabled selected>Izaberi…</option>
-                <option>Korporativni događaj</option>
-                <option>Svadba</option>
-                <option>Proslava / rođendan</option>
-                <option>Privatna večera</option>
-                <option>Drugo</option>
-              </select>
-              <span class="field__error" data-error-for="tip"></span>
-            </div>
-            <div class="field">
-              <label for="gosti">Broj gostiju</label>
-              <select id="gosti" name="gosti">
-                <option value="" disabled selected>Izaberi…</option>
-                <option>do 20</option>
-                <option>20–50</option>
-                <option>50–100</option>
-                <option>100–250</option>
-                <option>250+</option>
-              </select>
+              <label for="gosti" data-i18n="form.guestsLabel">Broj gostiju</label>
+              <input type="number" id="gosti" name="gosti" min="1" step="1" inputmode="numeric"
+                     placeholder="Unesite broj" data-i18n-placeholder="form.guestsPlaceholder" />
               <span class="field__error" data-error-for="gosti"></span>
             </div>
+            <div class="field">
+              <label for="datum" data-i18n="form.dateLabel">Datum događaja</label>
+              <input type="date" id="datum" name="datum" />
+            </div>
           </div>
 
           <div class="field">
-            <label for="datum">Datum događaja</label>
-            <input type="date" id="datum" name="datum" />
-          </div>
-
-          <div class="field">
-            <label for="poruka">Poruka</label>
-            <textarea id="poruka" name="poruka" rows="4" placeholder="Ispričajte nam ukratko o događaju…"></textarea>
+            <label for="poruka" data-i18n="form.messageLabel">Poruka</label>
+            <textarea id="poruka" name="poruka" rows="4"
+                      placeholder="Ispričajte nam ukratko o događaju…" data-i18n-placeholder="form.messagePlaceholder"></textarea>
           </div>
 
           <button type="submit" class="btn btn--primary btn--block" data-submit>
-            <span data-submit-label>Pošalji upit</span>
+            <span data-submit-label data-i18n="form.submit">Pošalji upit</span>
           </button>
 
           <p class="contact-form__status" data-form-status role="status" aria-live="polite"></p>
@@ -614,74 +509,75 @@
   <footer class="site-footer">
     <div class="container site-footer__grid">
       <div class="site-footer__brand">
-        <a class="brand brand--footer" href="#pocetak" aria-label="Temelj — početna">
-          <span class="brand__name">Temelj<span class="brand__dot">.</span></span>
+        <a class="brand brand--footer" href="#pocetak" data-i18n-aria-label="brand.home" aria-label="Темељ — početna">
+          <span class="brand__name">Темељ<span class="brand__dot">.</span></span>
         </a>
-        <p class="site-footer__tag">Vrhunski ketering za trenutke koji se pamte. Beograd, Srbija.</p>
+        <p class="site-footer__tag" data-i18n="footer.tagline">Gde ketering postaje iskustvo</p>
+        <p class="site-footer__tag" data-i18n="footer.location">Novi Sad, Srbija</p>
       </div>
 
       <nav class="site-footer__nav" aria-label="Footer navigacija">
-        <span class="site-footer__heading">Sadržaj</span>
-        <a href="#o-nama">O nama</a>
-        <a href="#usluge">Usluge</a>
-        <a href="#meni">Meni</a>
-        <a href="#proces">Proces</a>
+        <span class="site-footer__heading" data-i18n="footer.navHeading">Sadržaj</span>
+        <a href="#o-nama" data-i18n="nav.about">O nama</a>
+        <a href="#ponuda" data-i18n="nav.selection">Ponuda</a>
+        <a href="assets/temelj-ponuda.pdf" target="_blank" rel="noopener"
+           data-menu-open aria-haspopup="dialog" aria-controls="pdf-meni" data-i18n="nav.menu">Meni</a>
+        <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
       </nav>
 
       <div class="site-footer__contact">
-        <span class="site-footer__heading">Kontakt</span>
+        <span class="site-footer__heading" data-i18n="footer.contactHeading">Kontakt</span>
+        <!-- ZAMENI broj/email -->
         <a href="tel:+381600000000">+381 60 000 0000</a>
         <a href="mailto:zdravo@vasbrend.rs">zdravo@vasbrend.rs</a>
         <div class="site-footer__social">
+          <!-- ZAMENI: pravi Instagram nalog -->
           <a href="https://www.instagram.com/vasbrend" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.facebook.com/vasbrend" target="_blank" rel="noopener">Facebook</a>
         </div>
       </div>
     </div>
 
     <div class="container site-footer__bottom">
-      <p>© <span data-year>2026</span> Temelj. Sva prava zadržana.</p>
-      <p>Dizajn &amp; razvoj — minimalistički, sa ukusom.</p>
+      <p>© <span data-year>2026</span> Темељ. <span data-i18n="footer.copyright">Sva prava zadržana.</span></p>
     </div>
   </footer>
 
-  <!-- ============================ PDF MENI (modal) ============================
-       „Vidi kompletnu ponudu" otvara ovaj modal sa ugrađenim PDF prikazom.
-       Zamena PDF-a: prepiši assets/temelj-ponuda.pdf (isti naziv) — nema drugih izmena.
-       Engleska verzija: snimi je kao assets/temelj-ponuda-en.pdf i ukloni
-       atribut "hidden" sa EN dugmeta ispod (data-pdf-lang). -->
+  <!-- ============================ MENI (modal) ============================
+       „Meni" u navigaciji i „Vidi kompletnu ponudu" otvaraju ovaj modal.
+       Prikazuje meni kao ČISTU SLIKU (bez PDF viewer-a/zoom kontrola/sivih
+       margina) — slike su unapred renderovane iz PDF-a:
+       assets/images/temelj-meni-sr.jpg · assets/images/temelj-meni-en.jpg,
+       a na mobilnom (≤768px) vertikalne verzije temelj-meni-mobile-sr/en.jpg.
+       „Otvori u novom tabu" i dalje vodi na pravi PDF fajl. -->
   <div class="pdf-modal" id="pdf-meni" data-pdf-modal aria-hidden="true">
     <div class="pdf-modal__backdrop" data-pdf-close></div>
     <div class="pdf-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
       <header class="pdf-modal__bar">
-        <h2 class="pdf-modal__title" id="pdf-modal-title">Temelj — kompletna ponuda</h2>
+        <h2 class="pdf-modal__title" id="pdf-modal-title" data-i18n="pdfmodal.title">Темељ — kompletna ponuda</h2>
         <div class="pdf-modal__tools">
           <div class="pdf-modal__langs" role="group" aria-label="Jezik menija">
             <button class="pdf-modal__lang is-active" type="button" data-pdf-lang
-                    data-pdf-src="assets/temelj-ponuda.pdf" aria-pressed="true">SR</button>
+                    data-pdf-src="assets/images/temelj-meni-sr.jpg"
+                    data-pdf-src-mobile="assets/images/temelj-meni-mobile-sr.jpg"
+                    data-pdf-doc="assets/temelj-ponuda.pdf" aria-pressed="true">SR</button>
             <button class="pdf-modal__lang" type="button" data-pdf-lang
-                    data-pdf-src="assets/temelj-ponuda-en.pdf" aria-pressed="false" hidden>EN</button>
+                    data-pdf-src="assets/images/temelj-meni-en.jpg"
+                    data-pdf-src-mobile="assets/images/temelj-meni-mobile-en.jpg"
+                    data-pdf-doc="assets/temelj-ponuda-en.pdf" aria-pressed="false">EN</button>
           </div>
-          <a class="pdf-modal__link" href="assets/temelj-ponuda.pdf" target="_blank" rel="noopener" data-pdf-direct>Otvori u novom tabu ↗</a>
-          <a class="pdf-modal__link" href="assets/temelj-ponuda.pdf" download data-pdf-direct>Preuzmi</a>
-          <button class="pdf-modal__close" type="button" data-pdf-close aria-label="Zatvori ponudu">✕</button>
+          <a class="pdf-modal__link" href="assets/temelj-ponuda.pdf" target="_blank" rel="noopener" data-pdf-direct data-i18n="pdfmodal.openNewTab">Otvori u novom tabu ↗</a>
+          <button class="pdf-modal__close" type="button" data-pdf-close aria-label="Zatvori ponudu" data-i18n-aria-label="pdfmodal.close">✕</button>
         </div>
       </header>
 
-      <div class="pdf-modal__frame" data-pdf-framewrap>
-        <iframe title="Temelj — kompletna ponuda (PDF)" data-pdf-frame loading="lazy"></iframe>
-      </div>
-
-      <!-- Fallback za uređaje koji ne ugrađuju PDF (npr. iOS Safari) -->
-      <div class="pdf-modal__fallback" data-pdf-fallback>
-        <p>Kompletnu ponudu otvori u novom tabu ili je preuzmi:</p>
-        <a class="btn btn--primary" href="assets/temelj-ponuda.pdf" target="_blank" rel="noopener" data-pdf-fallback-link>Otvori PDF ↗</a>
+      <div class="pdf-modal__frame">
+        <img data-pdf-image src="" alt="Темељ — kompletan meni" data-i18n-alt="pdfmodal.imageAlt" loading="lazy" decoding="async" />
       </div>
     </div>
   </div>
 
   <!-- Nazad na vrh -->
-  <button class="to-top" data-to-top aria-label="Nazad na vrh">↑</button>
+  <button class="to-top" data-to-top aria-label="Nazad na vrh" data-i18n-aria-label="toTop">↑</button>
 
   <!-- ============================ SKRIPTE ============================ -->
   <!-- Klasična (ne-modul) skripta — radi i kad se sajt otvori duplim klikom
@@ -703,7 +599,8 @@
   <!-- Mobilni meni — kritična navigacija. Namerno NIJE modul: radi i kada se
        ES modul ne učita (npr. otvaranje preko file://). Jedini izvor istine za
        hamburger; nav.js se ne bavi mobilnim menijem (da se izbegne dvostruko
-       vezivanje koje bi se međusobno poništilo). -->
+       vezivanje koje bi se međusobno poništilo). Aria-label prati trenutni
+       jezik (html[lang], postavlja ga i18n.js / inline skripta u <head>). -->
   <script>
     (function () {
       var toggle = document.querySelector("[data-nav-toggle]");
@@ -711,10 +608,14 @@
       if (!toggle || !mobileNav) return;
 
       function setMenu(open) {
+        var isEN = document.documentElement.lang === "en";
         mobileNav.classList.toggle("is-open", open);
         mobileNav.setAttribute("aria-hidden", String(!open));
         toggle.setAttribute("aria-expanded", String(open));
-        toggle.setAttribute("aria-label", open ? "Zatvori meni" : "Otvori meni");
+        toggle.setAttribute(
+          "aria-label",
+          open ? (isEN ? "Close menu" : "Zatvori meni") : (isEN ? "Open menu" : "Otvori meni")
+        );
         document.body.style.overflow = open ? "hidden" : "";
       }
 

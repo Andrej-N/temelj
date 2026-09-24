@@ -3,6 +3,7 @@
    Za pravo slanje: vidi README → "Povezivanje forme" (Formspree/Web3Forms).
    =========================================================================== */
 import { $, $$ } from "./utils.js";
+import { t } from "./i18n.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -21,11 +22,11 @@ export function initForm() {
     let message = "";
 
     if (input.hasAttribute("required") && !input.value.trim()) {
-      message = "Ovo polje je obavezno.";
+      message = t("form.required");
     } else if (input.type === "email" && input.value && !EMAIL_RE.test(input.value)) {
-      message = "Unesite ispravnu email adresu.";
+      message = t("form.invalidEmail");
     } else if (input.tagName === "SELECT" && input.hasAttribute("required") && !input.value) {
-      message = "Izaberite opciju.";
+      message = t("form.selectOption");
     }
 
     if (field) field.classList.toggle("has-error", Boolean(message));
@@ -59,7 +60,7 @@ export function initForm() {
 
     if (!valid) {
       if (statusEl) {
-        statusEl.textContent = "Proverite označena polja.";
+        statusEl.textContent = t("form.checkFields");
         statusEl.classList.add("is-error");
       }
       // Fokusiraj prvo neispravno polje
@@ -78,7 +79,7 @@ export function initForm() {
        if (!res.ok) throw new Error("Network");
     */
     submitBtn?.classList.add("is-loading");
-    if (submitLabel) submitLabel.textContent = "Šaljem…";
+    if (submitLabel) submitLabel.textContent = t("form.sending");
 
     try {
       await new Promise((r) => setTimeout(r, 900)); // simulacija mreže
@@ -86,19 +87,17 @@ export function initForm() {
       form.reset();
       delete form.dataset.touched;
       if (statusEl) {
-        statusEl.textContent =
-          "Hvala! Vaš upit je primljen — javljamo se u roku od 24h.";
+        statusEl.textContent = t("form.success");
         statusEl.classList.add("is-success");
       }
     } catch (err) {
       if (statusEl) {
-        statusEl.textContent =
-          "Došlo je do greške. Pokušajte ponovo ili nas pozovite direktno.";
+        statusEl.textContent = t("form.error");
         statusEl.classList.add("is-error");
       }
     } finally {
       submitBtn?.classList.remove("is-loading");
-      if (submitLabel) submitLabel.textContent = "Pošalji upit";
+      if (submitLabel) submitLabel.textContent = t("form.submit");
     }
   });
 }

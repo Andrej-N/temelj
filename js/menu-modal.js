@@ -1,11 +1,12 @@
 /* ===========================================================================
-   menu-modal.js — modal sa ugrađenim PDF prikazom kompletne ponude.
-   Otvara ga dugme [data-menu-open] ("Vidi kompletnu ponudu").
+   menu-modal.js — modal sa prikazom kompletnog menija kao slike.
+   Otvara ga dugme/link [data-menu-open] ("Meni", "Vidi kompletnu ponudu").
 
-   • PDF se učitava tek pri prvom otvaranju (data-pdf-src → iframe.src) — brže.
-   • Više jezika: svako [data-pdf-lang] dugme nosi svoj data-pdf-src.
-   • Na dodirnim/uskim ekranima (npr. iOS Safari ne ume da ugradi PDF u iframe)
-     umesto praznog okvira prikazujemo poruku sa dugmetom „Otvori PDF".
+   • Meni se prikazuje kao ČISTA SLIKA (unapred renderovana iz PDF-a) — bez
+     PDF viewer chrome-a (zoom, thumbnails, sive margine). Radi identično na
+     svim uređajima, uključujući iOS Safari koji ne ume da ugradi PDF u iframe.
+   • Više jezika: svako [data-pdf-lang] dugme nosi svoju sliku (data-pdf-src)
+     i pravi PDF fajl za "Otvori u novom tabu" (data-pdf-doc).
    =========================================================================== */
 import { $, $$ } from "./utils.js";
 
@@ -13,45 +14,32 @@ export function initMenuModal() {
   const modal = $("[data-pdf-modal]");
   if (!modal) return;
 
-  const frame = $("[data-pdf-frame]", modal);
-  const frameWrap = $("[data-pdf-framewrap]", modal);
-  const fallback = $("[data-pdf-fallback]", modal);
-  const fallbackLink = $("[data-pdf-fallback-link]", modal);
+  const image = $("[data-pdf-image]", modal);
   const openers = $$("[data-menu-open]");
   const closers = $$("[data-pdf-close]", modal);
   const langBtns = $$("[data-pdf-lang]", modal);
   const directLinks = $$("[data-pdf-direct]", modal);
-
-  // Ugrađeni PDF prikaz nije pouzdan na dodirnim/uskim ekranima → fallback poruka.
-  const cantEmbed = window.matchMedia("(max-width: 820px), (pointer: coarse)").matches;
 
   let lastFocus = null;
 
   const activeBtn = () =>
     langBtns.find((b) => b.classList.contains("is-active")) || langBtns[0] || null;
 
-  const srcFor = (btn) => btn?.getAttribute("data-pdf-src") || "";
+  // Na mobilnom se prikazuje vertikalna verzija menija (data-pdf-src-mobile)
+  const mobileMq = window.matchMedia("(max-width: 768px)");
 
   const showLang = (btn) => {
-    const src = srcFor(btn);
-    if (!src) return;
+    const imgSrc =
+      (mobileMq.matches && btn?.getAttribute("data-pdf-src-mobile")) ||
+      btn?.getAttribute("data-pdf-src") ||
+      "";
+    const docHref = btn?.getAttribute("data-pdf-doc") || "";
+    if (!imgSrc) return;
 
-    // Ažuriraj direktne linkove (otvori/preuzmi) na izabrani jezik
-    directLinks.forEach((a) => a.setAttribute("href", src));
-    if (fallbackLink) fallbackLink.setAttribute("href", src);
+    // Ažuriraj "Otvori u novom tabu" na pravi PDF fajl za izabrani jezik
+    if (docHref) directLinks.forEach((a) => a.setAttribute("href", docHref));
 
-    if (cantEmbed) {
-      if (frameWrap) frameWrap.hidden = true;
-      if (fallback) fallback.style.display = "block";
-      return;
-    }
-    if (frameWrap) frameWrap.hidden = false;
-    if (fallback) fallback.style.display = "none";
-    if (frame) {
-      // #view=FitH → prikaz po širini strane
-      const next = src + "#view=FitH";
-      if (frame.getAttribute("src") !== next) frame.setAttribute("src", next);
-    }
+    if (image && image.getAttribute("src") !== imgSrc) image.setAttribute("src", imgSrc);
   };
 
   const open = () => {
@@ -78,6 +66,11 @@ export function initMenuModal() {
   );
   closers.forEach((b) => b.addEventListener("click", close));
 
+  // Promena širine (rotacija telefona, resize) — zameni sliku ako je modal otvoren
+  mobileMq.addEventListener?.("change", () => {
+    if (modal.classList.contains("is-open")) showLang(activeBtn());
+  });
+
   // Prebacivanje jezika (SR / EN …)
   langBtns.forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -102,7 +95,7 @@ export function initMenuModal() {
   modal.addEventListener("keydown", (e) => {
     if (e.key !== "Tab") return;
     const focusables = $$(
-      'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])',
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
       modal
     ).filter((el) => !el.hasAttribute("hidden") && el.offsetParent !== null);
     if (!focusables.length) return;
