@@ -28,7 +28,10 @@
   --grid-size: 40px;                     /* veličina ćelije */
 
   /* ---------- Tipografija ---------- */
-  --font-display: "Fraunces", "Times New Roman", Georgia, serif;
+  /* "Playfair Display" je učitan SAMO za slova j i f (unicode-range U+66, U+6A,
+     vidi <link> u index.html) — zato je prvi: ta dva slova uzima iz njega,
+     a sva ostala (nema ih u tom fontu) pada na Fraunces. */
+  --font-display: "Playfair Display", "Fraunces", "Times New Roman", Georgia, serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Fluidna skala (clamp: min .. preferred .. max) */

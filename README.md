@@ -100,20 +100,23 @@ slike, pa layout nikad ne izgleda pokvareno.
 
 ---
 
-## 📨 Povezivanje forme (pravo slanje mejlova)
+## 📨 Kontakt forma (FormSubmit → info@temelj.rs)
 
-Forma trenutno radi **bez backenda** (prikazuje success poruku preko JS-a).
-Da bi stvarno slala upite, najlakše je preko besplatnog servisa:
+Forma šalje upite na **info@temelj.rs** preko besplatnog servisa
+[FormSubmit](https://formsubmit.co) — bez backenda i bez naloga.
 
-### Opcija A — [Formspree](https://formspree.io)
-1. Napravi formu i uzmi endpoint (npr. `https://formspree.io/f/abcdefg`).
-2. U `index.html` postavi: `<form ... action="https://formspree.io/f/abcdefg" method="POST">`.
-3. U `js/form.js` odkomentariši `fetch` blok (označen u kodu) i ukloni `setTimeout` simulaciju.
+- Endpoint je u `js/form.js` (`FORM_ENDPOINT = "https://formsubmit.co/ajax/info@temelj.rs"`).
+- Skrivena polja u `index.html`: `_subject` (naslov mejla), `_template=table`,
+  `_captcha=false` i `_honey` (honeypot protiv spam botova).
+- Polje `email` FormSubmit automatski koristi kao *Reply-To* — odgovor na mejl ide direktno klijentu.
 
-### Opcija B — [Web3Forms](https://web3forms.com) (bez registracije)
-1. Uzmi `access_key`.
-2. Dodaj skriveno polje: `<input type="hidden" name="access_key" value="TVOJ-KLJUC">`.
-3. Postavi `action="https://api.web3forms.com/submit"` i odkomentariši `fetch` u `form.js`.
+**Aktivacija (jednom, posle objave):**
+1. Pošalji jedan probni upit sa objavljenog sajta.
+2. Na **info@temelj.rs** stiže mejl od FormSubmit-a — klikni **„Activate Form"**.
+3. Od tada svi upiti stižu na taj mejl. Dok forma nije aktivirana, sajt prikazuje poruku o grešci.
+
+> Opciono: posle aktivacije FormSubmit šalje i „random string" adresu — može da zameni
+> `info@temelj.rs` u endpoint-u da mejl ne bude vidljiv u kodu.
 
 ---
 
@@ -146,11 +149,24 @@ Posle deploy-a:
 - ✅ Bez eksternih JS biblioteka (0 dependency) — sve vanilla
 
 ### Pre nego što objaviš (kratka lista)
-- [ ] Zameni brend i kontakt podatke (vidi gore)
+- [x] Kontakt podaci (telefon, email, Instagram) — adresa u JSON-LD je još placeholder
 - [ ] Zameni demo slike svojim fotografijama + dodaj `og-cover.jpg`
-- [ ] Poveži formu (Formspree/Web3Forms)
+- [x] Forma povezana (FormSubmit → info@temelj.rs) — [ ] aktivirati preko mejla
 - [ ] Zameni domen u meta/robots/sitemap
 - [ ] (Opciono) dodaj `apple-touch-icon.png` 180×180 u `assets/icons/`
+
+---
+
+## 🔤 Slova „j" i „f" u naslovima
+
+Fraunces (font naslova) ima upadljivo drugačije `j` i `f`. Ta dva slova se zato
+uzimaju iz **Playfair Display**, a sva ostala ostaju Fraunces:
+
+- `index.html` učitava Playfair samo za ta dva slova (`&text=jf` → `unicode-range: U+66, U+6A`).
+- `css/variables.css`: `--font-display: "Playfair Display", "Fraunces", …` — browser uzima
+  j/f iz Playfair-a, a za sve ostale znakove pada na Fraunces.
+
+Za povratak na originalno j/f: ukloni `"Playfair Display"` iz `--font-display` (i `<link>` u `index.html`).
 
 ---
 

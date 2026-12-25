@@ -5,7 +5,7 @@
   Brend (ime "Темељ" — uvek na ćirilici — + logo assets/images/d.png) je
   postavljen, sadržaj je pun (SR/EN, tekst + prave fotografije hrane).
   Još uvek su PLACEHOLDER i treba ih zameniti pravim podacima:
-    • kontakt podaci (telefon, email, adresa, social linkovi) — traži "ZAMENI"
+    • adresa u JSON-LD (telefon, email i Instagram su pravi)
     • domeni/URL-ovi (vasbrend.rs u canonical/og:url/JSON-LD)
     • og:image (assets/images/og-cover.jpg)
   PDF ponuda: assets/temelj-ponuda.pdf (SR) i assets/temelj-ponuda-en.pdf (EN).
@@ -72,6 +72,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Samo slova "j" i "f" iz Playfair Display (text=jf → unicode-range U+66, U+6A).
+       Fraunces-ovo j/f previše odudara od ostalih slova; sve ostalo ostaje Fraunces.
+       Redosled u --font-display (css/variables.css) bira ova dva glifa iz Playfair-a. -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..600&text=jf&display=swap" rel="stylesheet" />
 
   <!-- ===================== Stilovi ===================== -->
   <link rel="stylesheet" href="css/reset.css" />
@@ -92,8 +96,8 @@
     "description": "Ketering koji veruje u kvalitet koji ne traži objašnjenje. Sezonska jela i besprekorno posluženje u Novom Sadu i okolini.",
     "image": "https://www.vasbrend.rs/assets/images/og-cover.jpg",
     "url": "https://www.vasbrend.rs/",
-    "telephone": "+381 60 000 0000",
-    "email": "zdravo@vasbrend.rs",
+    "telephone": "+381 63 180 1916",
+    "email": "info@temelj.rs",
     "priceRange": "$$",
     "servesCuisine": ["Mediteranska", "Internacionalna", "Sezonska"],
     "areaServed": "Novi Sad",
@@ -116,7 +120,7 @@
       "closes": "20:00"
     },
     "sameAs": [
-      "https://www.instagram.com/vasbrend"
+      "https://www.instagram.com/temelj.rs/"
     ],
     "aggregateRating": {
       "@type": "AggregateRating",
@@ -401,8 +405,7 @@
         </div>
 
         <p class="gallery__cta reveal" data-reveal>
-          <!-- ZAMENI: pravi Instagram nalog -->
-          <a href="https://www.instagram.com/vasbrend" target="_blank" rel="noopener" data-i18n="gallery.cta">Više na Instagramu →</a>
+          <a href="https://www.instagram.com/temelj.rs/" target="_blank" rel="noopener" data-i18n="gallery.cta">Više na Instagramu →</a>
         </p>
       </div>
     </section>
@@ -431,29 +434,32 @@
           <ul class="contact__direct reveal" data-reveal data-reveal-delay="240">
             <li>
               <span class="contact__direct-label" data-i18n="contact.phoneLabel">Telefon</span>
-              <!-- ZAMENI broj -->
-              <a href="tel:+381600000000">+381 60 000 0000</a>
+              <a href="tel:+381631801916">+381 63 180 1916</a>
             </li>
             <li>
               <span class="contact__direct-label" data-i18n="contact.emailLabel">Email</span>
-              <!-- ZAMENI email -->
-              <a href="mailto:zdravo@vasbrend.rs">zdravo@vasbrend.rs</a>
+              <a href="mailto:info@temelj.rs">info@temelj.rs</a>
             </li>
             <li>
               <span class="contact__direct-label">WhatsApp</span>
-              <!-- ZAMENI broj -->
-              <a href="https://wa.me/381600000000" target="_blank" rel="noopener" data-i18n="contact.waLink">Pišite nam direktno</a>
+              <a href="https://wa.me/381631801916" target="_blank" rel="noopener" data-i18n="contact.waLink">Pišite nam direktno</a>
             </li>
           </ul>
         </div>
 
         <!--
-          FORMA: trenutno radi bez backenda (prikazuje success poruku preko JS-a).
-          Za pravo slanje: postavi action na Formspree/Web3Forms endpoint i method="POST"
-          (uputstvo u README.md → "Povezivanje forme").
+          FORMA: upiti stižu na info@temelj.rs preko FormSubmit-a (formsubmit.co, bez backenda).
+          js/form.js šalje na AJAX endpoint (https://formsubmit.co/ajax/info@temelj.rs).
+          Prvi poslati upit šalje mejl "Activate Form" na info@temelj.rs — klik na link
+          aktivira formu (uputstvo u README.md → "Kontakt forma").
         -->
         <form class="contact-form reveal" data-reveal data-reveal-delay="160"
-              action="#" method="POST" novalidate data-contact-form>
+              action="https://formsubmit.co/info@temelj.rs" method="POST" novalidate data-contact-form>
+          <input type="hidden" name="_subject" value="Novi upit sa sajta Темељ" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <!-- Honeypot protiv spam botova: ljudi ga ne vide, botovi ga popune -->
+          <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="field">
             <label for="ime"><span data-i18n="form.nameLabel">Ime i prezime</span> <span class="req" aria-hidden="true">*</span></label>
             <input type="text" id="ime" name="ime" autocomplete="name" required
@@ -527,12 +533,10 @@
 
       <div class="site-footer__contact">
         <span class="site-footer__heading" data-i18n="footer.contactHeading">Kontakt</span>
-        <!-- ZAMENI broj/email -->
-        <a href="tel:+381600000000">+381 60 000 0000</a>
-        <a href="mailto:zdravo@vasbrend.rs">zdravo@vasbrend.rs</a>
+        <a href="tel:+381631801916">+381 63 180 1916</a>
+        <a href="mailto:info@temelj.rs">info@temelj.rs</a>
         <div class="site-footer__social">
-          <!-- ZAMENI: pravi Instagram nalog -->
-          <a href="https://www.instagram.com/vasbrend" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.instagram.com/temelj.rs/" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
     </div>

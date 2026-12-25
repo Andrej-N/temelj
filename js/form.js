@@ -1,10 +1,13 @@
 /* ===========================================================================
-   form.js — validacija kontakt forme + simulirano slanje (bez backenda)
-   Za pravo slanje: vidi README → "Povezivanje forme" (Formspree/Web3Forms).
+   form.js — validacija kontakt forme + slanje upita na info@temelj.rs
+   preko FormSubmit-a (formsubmit.co) — bez backenda.
+   Prvi upit šalje "Activate Form" mejl na info@temelj.rs; dok se forma ne
+   aktivira, slanje vraća grešku. Vidi README → "Kontakt forma".
    =========================================================================== */
 import { $, $$ } from "./utils.js";
 import { t } from "./i18n.js";
 
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/info@temelj.rs";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function initForm() {
@@ -68,21 +71,22 @@ export function initForm() {
       return;
     }
 
-    /* ---- Simulacija slanja ----
-       ZAMENI ovaj blok stvarnim fetch-om kada povežeš endpoint:
-
-       const res = await fetch(form.action, {
-         method: "POST",
-         headers: { Accept: "application/json" },
-         body: new FormData(form),
-       });
-       if (!res.ok) throw new Error("Network");
-    */
+    /* ---- Slanje preko FormSubmit-a (upiti stižu na info@temelj.rs) ----
+       AJAX endpoint vraća JSON umesto preusmeravanja na formsubmit.co stranicu. */
     submitBtn?.classList.add("is-loading");
     if (submitLabel) submitLabel.textContent = t("form.sending");
 
     try {
-      await new Promise((r) => setTimeout(r, 900)); // simulacija mreže
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      const data = await res.json().catch(() => ({}));
+      // FormSubmit vraća success kao string ("true"/"false")
+      if (!res.ok || String(data.success) !== "true") {
+        throw new Error(data.message || `HTTP ${res.status}`);
+      }
 
       form.reset();
       delete form.dataset.touched;
